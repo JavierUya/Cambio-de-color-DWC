@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+    <div id="boton">
+        <button onClick="cambiarColor()">Cambiar color</button>
+    </div>
+    <script>//el cambio por intervalos cortesia de chati
+
+        let intervaloCambioFondo = null;
+        let cambiandoColor = false;
+
+        function cambiarColor() {
+            // Evita que se creen múltiples intervalos si el botón se pulsa más de una vez
+            const colores = [
+                '#FF5733', // rojo-anaranjado
+                '#33FF57', // verde lima
+                '#3357FF', // azul
+                '#F39C12', // naranja
+                '#9B59B6', // púrpura
+                '#1ABC9C', // turquesa
+                '#E74C3C', // rojo
+                '#2ECC71', // verde
+                '#34495E', // gris azulado
+                '#F1C40F'  // amarillo
+            ];
+
+            if (!cambiandoColor) {
+                // Iniciar cambio de color cada segundo
+                intervaloCambioFondo = setInterval(() => {
+                    const colorAleatorio = colores[Math.floor(Math.random() * colores.length)];
+                    document.body.style.backgroundColor = colorAleatorio;
+                }, 1000);
+                cambiandoColor = true;
+            } else {
+                // Detener cambio y poner fondo blanco
+                clearInterval(intervaloCambioFondo);
+                intervaloCambioFondo = null;
+                document.body.style.backgroundColor = 'white';
+                cambiandoColor = false;
+            }
+        }
+    </script>
+</body>
+
+</html>
